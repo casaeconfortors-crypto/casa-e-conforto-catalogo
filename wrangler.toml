@@ -9,7 +9,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "casa-e-conforto-db"
-database_id = "PREENCHER_APOS_CRIAR_O_D1"
+database_id = "c1ceb035-7be6-48ab-825e-f1f05b770080"
 migrations_dir = "migrations"
 
 [[r2_buckets]]

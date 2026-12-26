@@ -1,0 +1,17 @@
+name = "casa-e-conforto-catalogo"
+main = "src/index.js"
+compatibility_date = "2026-12-26"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "casa-e-conforto-db"
+database_id = "PREENCHER_APOS_CRIAR_O_D1"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "casa-e-conforto-fotos"

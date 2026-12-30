@@ -29,7 +29,8 @@ export default {
  async fetch(req,env) {
   const url=new URL(req.url), path=url.pathname;
   if(path==='/api/login' && req.method==='POST'){
-    const {password}=await req.json(); if(!env.ADMIN_PASSWORD||password!==env.ADMIN_PASSWORD) return json({error:'Senha incorreta.'},401);
+    if(!env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({error:'O acesso administrativo ainda não foi configurado. Configure ADMIN_PASSWORD e SESSION_SECRET nas variáveis secretas do Worker.'},503);
+    const {password}=await req.json(); if(password!==env.ADMIN_PASSWORD) return json({error:'Senha incorreta.'},401);
     const exp=String(Date.now()+8*60*60*1000), sig=await sign(exp,env.SESSION_SECRET);
     return new Response(JSON.stringify({ok:true}),{headers:{'content-type':'application/json','set-cookie':cookie(`${exp}.${sig}`,28800),'cache-control':'no-store'}});
   }
@@ -61,7 +62,9 @@ export default {
       if(backup.format!=='casa-conforto-full-backup'||!backup.storage)return json({error:'Formato de backup não reconhecido.'},400);
       const st=backup.storage, products=JSON.parse(st.cc_products||'[]'), categories=JSON.parse(st.cc_categories||'[]'), slides=JSON.parse(st.cc_home_slides||'[]');
       let count=0; for(const old of products){const p=safeProduct(old);p.photos=await Promise.all(p.photos.map((x,i)=>savePhoto(env,x,p.id+'-'+i)));await env.DB.prepare('INSERT INTO products(id,data) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').bind(p.id,JSON.stringify(p)).run();count++;}
-      await putSetting(env,'categories',categories); await putSetting(env,'slides',slides);
+      await putSetting(env,'categories',categories);
+      const migratedSlides=await Promise.all(slides.map(async(s,i)=>({...s,image:await savePhoto(env,s.image,`slide-${i}`)})));
+      await putSetting(env,'slides',migratedSlides);
       for(const [k,target] of [['cc_contact_settings_v1','contact']])if(st[k])await putSetting(env,target,JSON.parse(st[k]));
       return json({ok:true,products:count,categories:categories.length,slides:slides.length});
     }

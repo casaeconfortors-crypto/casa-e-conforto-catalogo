@@ -1,7 +1,11 @@
 
 const $=id=>document.getElementById(id),api=async(url,opt={})=>{let r=await fetch(url,opt),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Falha na solicitação');return d};let products=[],cfg={},filter='Todos',slideAt=0,slideTimer;
 const defaults=[{name:'Cama',subs:['Jogos de lençol','Edredons','Cobre-leitos','Fronhas','Travesseiros']},{name:'Mesa',subs:['Toalhas de mesa','Caminhos de mesa','Guardanapos']},{name:'Banho',subs:['Toalhas','Tapetes','Saída de box','Roupões']},{name:'Pijamas',subs:['Feminino','Masculino','Infantil']},{name:'Decoração',subs:['Aromas','Mantas','Presentes']}];
-const defaultSlides=[{eyebrow:'CONFORTO PARA TODOS OS DIAS',title:'Sua cama, seu refúgio.',description:'Jogos de cama, cobre-leitos e edredons para transformar seus momentos de descanso.',image:''},{eyebrow:'RECEBA COM CHARME',title:'A mesa que reúne.',description:'Detalhes especiais para deixar cada encontro mais bonito.',image:''},{eyebrow:'UM TOQUE DE BEM-ESTAR',title:'Seu banho, seu momento.',description:'Toalhas macias e aconchego para renovar a rotina.',image:''}];
+const defaultSlides=[
+{eyebrow:'CONFORTO PARA TODOS OS DIAS',title:'Sua cama, seu refúgio.',description:'Jogos de cama, cobre-leitos e edredons para transformar seus momentos de descanso.',image:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=2000&q=85'},
+{eyebrow:'RECEBA COM CHARME',title:'A mesa que reúne.',description:'Toalhas, caminhos de mesa e detalhes especiais para deixar cada encontro mais bonito.',image:'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2000&q=85'},
+{eyebrow:'UM TOQUE DE BEM-ESTAR',title:'Seu banho, seu momento.',description:'Toalhas macias, tapetes e aconchego para renovar a rotina.',image:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=2000&q=85'}
+];
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function openLogin(){$('store').classList.add('hidden');$('login').classList.remove('hidden')}function closeLogin(){$('login').classList.add('hidden');$('store').classList.remove('hidden')}
 async function login(){try{await api('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('password').value})});$('login').classList.add('hidden');$('admin').classList.remove('hidden');await loadAdmin()}catch(e){$('loginMsg').textContent=e.message}}

@@ -24,12 +24,313 @@ const DEFAULT_FABRICS=['Algodão 140 fios','Algodão 200 fios','Algodão 300 fio
 const DEFAULT_FINISHES=['Bordado','Rendado','Liso','Estampado'];
 const DEFAULT_CONTACT={whatsapp:'',instagram:'https://instagram.com/casaeconfortonp/',facebook:'https://facebook.com/casaeconfortonp',waMessage:'Olá! Tenho interesse no produto {produto}.',about:'A Casa e Conforto é uma loja de Nova Prata/RS, fundada e conduzida pelos irmãos Rodrigo e Roberta. Reunimos produtos de cama, mesa, banho, pijamas, decoração, aromas e presentes, escolhidos para levar beleza, aconchego e praticidade ao dia a dia.'};
 const DEMO_PRODUCTS=[
- {id:'demo-cama',name:'Jogo de lençol',category:'Cama',subcategory:'Jogos de lençol',description:'Conheça nossa seleção de jogos de cama. Cadastre seus modelos e detalhes no painel administrativo.',photos:['https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=82'],featured:true},
- {id:'demo-mesa',name:'Toalha de mesa',category:'Mesa',subcategory:'Toalhas de mesa',description:'Detalhes que deixam a mesa mais bonita para receber e compartilhar momentos.',photos:['https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=82'],featured:true},
- {id:'demo-banho',name:'Toalha de banho',category:'Banho',subcategory:'Toalhas',description:'Maciez e cuidado para completar seus momentos de bem-estar.',photos:['https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=82'],featured:true},
- {id:'demo-pijamas',name:'Pijama',category:'Pijamas',subcategory:'Feminino',description:'Conforto para aproveitar melhor os momentos de descanso.',photos:['https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=82'],featured:true},
- {id:'demo-decoracao',name:'Manta decorativa',category:'Decoração',subcategory:'Mantas',description:'Texturas e detalhes para deixar a casa ainda mais acolhedora.',photos:['https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82'],featured:true}
-].map(p=>({...p,price:'',fabric:'',threadCount:'',finishes:[],active:true,createdAt:'2026-12-30T00:00:00.000Z'}));
+ {
+  "id": "demo-cama-1",
+  "name": "Jogo de lençol percal",
+  "category": "Cama",
+  "subcategory": "Jogos de lençol",
+  "description": "Uma opção elegante para renovar a cama e deixar o quarto ainda mais acolhedor.",
+  "photos": [
+   "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-cama-2",
+  "name": "Edredom matelassê",
+  "category": "Cama",
+  "subcategory": "Edredons",
+  "description": "Aconchego e acabamento delicado para os momentos de descanso.",
+  "photos": [
+   "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-cama-3",
+  "name": "Cobre-leito decorativo",
+  "category": "Cama",
+  "subcategory": "Cobre-leitos",
+  "description": "Uma camada extra de charme para compor o ambiente do quarto.",
+  "photos": [
+   "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-cama-4",
+  "name": "Kit de fronhas",
+  "category": "Cama",
+  "subcategory": "Fronhas",
+  "description": "Detalhes que completam a composição da cama com harmonia.",
+  "photos": [
+   "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-cama-5",
+  "name": "Travesseiro conforto",
+  "category": "Cama",
+  "subcategory": "Travesseiros",
+  "description": "Conforto para uma rotina de descanso mais agradável.",
+  "photos": [
+   "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-mesa-1",
+  "name": "Toalha de mesa",
+  "category": "Mesa",
+  "subcategory": "Toalhas de mesa",
+  "description": "Uma peça especial para receber bem e valorizar a mesa posta.",
+  "photos": [
+   "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-mesa-2",
+  "name": "Caminho de mesa",
+  "category": "Mesa",
+  "subcategory": "Caminhos de mesa",
+  "description": "Um detalhe versátil para compor uma mesa elegante.",
+  "photos": [
+   "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-mesa-3",
+  "name": "Guardanapos de tecido",
+  "category": "Mesa",
+  "subcategory": "Guardanapos",
+  "description": "Acabamento delicado para deixar cada ocasião mais especial.",
+  "photos": [
+   "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-banho-1",
+  "name": "Toalha de banho",
+  "category": "Banho",
+  "subcategory": "Toalhas",
+  "description": "Maciez e cuidado para completar seus momentos de bem-estar.",
+  "photos": [
+   "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-banho-2",
+  "name": "Tapete para banheiro",
+  "category": "Banho",
+  "subcategory": "Tapetes",
+  "description": "Praticidade e conforto para compor o ambiente do banheiro.",
+  "photos": [
+   "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-banho-3",
+  "name": "Saída de box",
+  "category": "Banho",
+  "subcategory": "Saída de box",
+  "description": "Uma solução prática para trazer mais conforto à saída do banho.",
+  "photos": [
+   "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-banho-4",
+  "name": "Roupão macio",
+  "category": "Banho",
+  "subcategory": "Roupões",
+  "description": "Aconchego para prolongar a sensação de bem-estar depois do banho.",
+  "photos": [
+   "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-pijama-1",
+  "name": "Pijama feminino",
+  "category": "Pijamas",
+  "subcategory": "Feminino",
+  "description": "Conforto e leveza para aproveitar melhor os momentos de descanso.",
+  "photos": [
+   "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-pijama-2",
+  "name": "Pijama masculino",
+  "category": "Pijamas",
+  "subcategory": "Masculino",
+  "description": "Uma opção confortável para relaxar no fim do dia.",
+  "photos": [
+   "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-pijama-3",
+  "name": "Pijama infantil",
+  "category": "Pijamas",
+  "subcategory": "Infantil",
+  "description": "Conforto para acompanhar os momentos de descanso dos pequenos.",
+  "photos": [
+   "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-decor-1",
+  "name": "Aroma para ambientes",
+  "category": "Decoração",
+  "subcategory": "Aromas",
+  "description": "Fragrâncias para criar uma atmosfera agradável em casa.",
+  "photos": [
+   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-decor-2",
+  "name": "Manta decorativa",
+  "category": "Decoração",
+  "subcategory": "Mantas",
+  "description": "Textura e aconchego para deixar a casa ainda mais acolhedora.",
+  "photos": [
+   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ },
+ {
+  "id": "demo-decor-3",
+  "name": "Presente especial",
+  "category": "Decoração",
+  "subcategory": "Presentes",
+  "description": "Uma sugestão delicada para surpreender em ocasiões especiais.",
+  "photos": [
+   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=82"
+  ],
+  "featured": true,
+  "price": "",
+  "fabric": "",
+  "threadCount": "",
+  "finishes": [],
+  "active": true,
+  "createdAt": "2026-12-30T00:00:00.000Z"
+ }
+];
 async function ensureDefaults(env){
  const defaults={categories:DEFAULT_CATEGORIES,slides:DEFAULT_SLIDES,contact:DEFAULT_CONTACT,fabrics:DEFAULT_FABRICS,finishes:DEFAULT_FINISHES};
  for(const [k,v] of Object.entries(defaults)){

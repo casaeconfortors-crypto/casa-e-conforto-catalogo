@@ -1,28 +1,45 @@
-# Casa e Conforto — catálogo Cloudflare (versão consolidada)
+# Casa e Conforto — catálogo Cloudflare
 
-## Inclui
-- Catálogo público responsivo com identidade preto, branco e dourado.
-- Painel protegido por `ADMIN_PASSWORD` e `SESSION_SECRET`.
-- Produtos: criar, editar, excluir, preço opcional, descrição, categoria/subcategoria, tecido, fios, acabamentos, múltiplas fotos, destaque.
-- Categorias e subcategorias editáveis.
-- Classificações editáveis de tecidos e acabamentos.
-- Três slides configuráveis, com rotação automática a cada 3 segundos e upload de imagem.
-- Produtos em destaque configuráveis.
-- WhatsApp com mensagem automática usando `{produto}`, Instagram, Facebook e texto institucional.
-- Backup JSON completo e restauração.
-- D1 para dados e R2 para imagens.
+## Estrutura
+- Cloudflare Worker: `casa-e-conforto-catalogo`
+- D1 binding: `DB` → `casa-e-conforto-db`
+- R2 binding: `PHOTOS` → `casa-e-conforto-fotos`
+- Assets: `public/`
 
-## Infraestrutura existente
-O `wrangler.toml` mantém os bindings D1 `DB` e R2 `PHOTOS` já utilizados pelo Worker existente.
+## Secrets obrigatórios
+Configure no ambiente Produção do Worker:
+- `ADMIN_PASSWORD` (Secret)
+- `SESSION_SECRET` (Secret; valor aleatório forte, com pelo menos 32 caracteres)
+
+Não coloque os valores dos secrets neste arquivo nem no GitHub.
 
 ## Publicação
-1. Substitua os arquivos do repositório pelos arquivos deste pacote, mantendo o `wrangler.toml` com os IDs e nomes de recursos já configurados.
-2. Cloudflare Pages/Workers fará o deploy pelo GitHub.
-3. Os secrets existentes `ADMIN_PASSWORD` e `SESSION_SECRET` devem permanecer configurados.
-4. Não é necessário recriar D1 ou R2.
+O repositório deve preservar os caminhos:
+- `src/index.js`
+- `public/app.js`
+- `public/index.html`
+- `migrations/0001_init.sql`
+- `wrangler.toml`
 
-## Observações
-- O cadastro de produtos aceita preço vazio.
-- Fotos são redimensionadas no navegador e enviadas para o R2.
-- O backup exportado é JSON e inclui produtos e configurações; imagens que já estão no R2 permanecem referenciadas por seus caminhos `/media/...`.
-- Antes de divulgar, testar login, cadastro de produto, upload, edição, exclusão, slides, categorias, WhatsApp e backup.
+O `wrangler.toml` deste pacote mantém os IDs e nomes de D1/R2 já utilizados no projeto. Não recrie os recursos existentes.
+
+## Inicialização
+Na primeira chamada a `/api/public` ou ao painel, o Worker cria as configurações padrão que estiverem ausentes e insere 18 produtos demonstrativos (um por subcategoria), somente se a tabela de produtos estiver vazia. Os produtos demonstrativos não têm preço; podem ser editados ou excluídos no painel.
+
+## Funcionalidades
+- Cadastro, edição e exclusão de produtos.
+- Upload de múltiplas imagens para R2.
+- Categoria, subcategoria, descrição, preço opcional, tecido, fios e acabamentos.
+- Gerenciamento de categorias e subcategorias.
+- Gerenciamento de tecidos e acabamentos.
+- Três slides editáveis, com rotação automática de 3 segundos.
+- Seleção de produtos em destaque.
+- WhatsApp, Instagram, Facebook e texto institucional.
+- Exportação e importação de backup JSON.
+
+## Verificações realizadas nesta entrega
+- Sintaxe JavaScript do Worker e do painel (`node --check`).
+- Teste automatizado das rotas públicas e administrativas com D1 simulado: inicialização, 18 produtos demonstrativos, 5 categorias, 3 slides, login, leitura administrativa, gravação e persistência de produto.
+- Verificação de IDs HTML duplicados e referências estáticas do painel.
+
+Observação: os testes locais não substituem a validação final no ambiente Cloudflare com os recursos reais e os secrets da conta.

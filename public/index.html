@@ -574,18 +574,51 @@ header{padding:10px 4.5vw;min-height:0;gap:12px}
 @media(max-width:760px){.cc-modern-header{padding:0 14px 13px}.header-utility{height:27px;font-size:8px}.header-main{min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px 0 12px}.brand-plaque{width:205px;height:104px}.header-side{display:none}.cc-modern-header .admin-actions{justify-content:center}.cc-modern-header .admin{font-size:9px;padding:7px 10px}.header-search-wrap{width:100%}.header-search-wrap .search-box{min-height:43px}}
 
 
+
+/* Ajustes de legibilidade e controles do cabeçalho aprovado */
+body{font-size:15px;line-height:1.55}
+.brand-wordmark{font-size:clamp(23px,2.3vw,28px);letter-spacing:-.025em}
+.brand-tagline{font-size:12px;letter-spacing:.035em}
+.header-icon-link{font-size:28px;width:44px;height:44px;border:0;cursor:pointer}
+.header-search-wrap .search-box{min-height:54px}
+.header-search-wrap .search-box input{font-size:16px}
+.header-admin-row .admin{font-size:13px;padding:9px 14px}
+.nav-trigger{font-size:15px;padding:19px 22px;letter-spacing:.09em}
+.mega-menu button{font-size:14px;padding:6px 0}
+.mega-menu strong{font-size:22px}
+.cc-drawer-backdrop{position:fixed;inset:0;background:#0007;z-index:30;opacity:0;visibility:hidden;transition:.2s}
+.cc-drawer{position:fixed;z-index:31;left:0;top:0;bottom:0;width:min(390px,88vw);background:#faf9f6;color:#28251f;box-shadow:12px 0 35px #0002;padding:24px;transform:translateX(-105%);transition:transform .25s ease;overflow:auto}
+.cc-drawer.open{transform:translateX(0)}
+.cc-drawer-backdrop.open{opacity:1;visibility:visible}
+.cc-drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e4ded4;padding-bottom:16px}
+.cc-drawer-head strong{font:600 19px 'Montserrat',Arial,sans-serif;letter-spacing:.02em}
+.cc-drawer-head button{border:0;background:transparent;font-size:30px;cursor:pointer;color:#28251f}
+.cc-drawer>p{font:500 18px 'Cormorant Garamond',Georgia,serif;color:#806b48;margin:20px 0 12px}
+.cc-drawer-group{border-bottom:1px solid #e8e2d8;padding:12px 0}
+.cc-drawer-group>button{border:0;background:transparent;width:100%;text-align:left;font:600 15px 'Montserrat',Arial,sans-serif;letter-spacing:.06em;padding:5px 0;color:#28251f;cursor:pointer}
+.cc-drawer-group .cc-drawer-sub{display:block;border:0;background:transparent;text-align:left;padding:7px 10px;color:#625d55;font:400 14px 'Montserrat',Arial,sans-serif;cursor:pointer}
+.cc-drawer-admin{display:grid;gap:9px;margin-top:24px;padding-top:18px;border-top:1px solid #e4ded4}
+.cc-drawer-admin button{border:1px solid #b99a61;background:transparent;color:#665333;padding:12px;border-radius:4px;font:600 13px 'Montserrat',Arial,sans-serif;cursor:pointer}
+@media(max-width:760px){.nav-trigger{font-size:13px;padding:16px 14px}.header-admin-row .admin{font-size:12px}.header-search-wrap .search-box{min-height:50px}}
 </style></head><body>
 <header class="cc-modern-header">
 <div class="header-main">
-<a aria-label="Ver categorias" class="header-icon-link" href="#categoryNav" title="Categorias">☰</a>
+<button aria-label="Abrir menu de categorias" class="header-icon-link" onclick="openCategoryDrawer()" title="Categorias" type="button">☰</button>
 <div aria-label="Casa e Conforto" class="brand">
 <div><div class="brand-wordmark">CASA E CONFORTO</div><div class="brand-tagline">A LOJA QUE VESTE SEUS SONHOS!</div></div>
 </div>
-<a aria-label="Explorar produtos" class="header-icon-link" href="#categoryNav" title="Explorar produtos">⌕</a>
+<button aria-label="Abrir pesquisa" class="header-icon-link" onclick="focusCatalogSearch()" title="Pesquisar produtos" type="button">⌕</button>
 </div>
 <div class="header-search-wrap"><div class="search-area"><label for="search">O QUE VOCÊ ESTÁ PROCURANDO?</label><div class="search-box"><span aria-hidden="true">⌕</span><input id="search" oninput="render()" placeholder="O que você está procurando?" type="search"/><button aria-label="Limpar busca" id="clearSearch" onclick="clearProductSearch()" type="button">Limpar</button></div></div></div>
 <div class="header-admin-row"><div class="admin-actions"><button class="admin" onclick="openLogin()">Gerenciar catálogo</button><button class="admin" onclick="toggleReports()">Relatórios</button></div></div>
 </header>
+<div aria-hidden="true" class="cc-drawer-backdrop" id="ccDrawerBackdrop" onclick="closeCategoryDrawer()"></div>
+<aside aria-label="Menu de categorias" aria-modal="true" class="cc-drawer" id="ccCategoryDrawer" role="dialog">
+  <div class="cc-drawer-head"><strong>CASA E CONFORTO</strong><button type="button" aria-label="Fechar menu" onclick="closeCategoryDrawer()">×</button></div>
+  <p>Explore nossas categorias</p>
+  <div id="ccDrawerLinks"></div>
+  <div class="cc-drawer-admin"><button type="button" onclick="closeCategoryDrawer();openLogin()">Gerenciar catálogo</button><button type="button" onclick="closeCategoryDrawer();toggleReports()">Relatórios</button></div>
+</aside>
 <main id="store"><nav aria-label="Categorias de produtos" class="category-nav"><div class="category-nav-inner" id="categoryNav"></div></nav>
 <section aria-label="Destaques Casa e Conforto" class="cc-carousel" id="ccCarousel">
 <div class="cc-slides" id="ccSlides">

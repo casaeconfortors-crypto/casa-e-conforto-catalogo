@@ -63,3 +63,34 @@ function updateStoreFooter(){
 }
 function openStoreWhatsApp(event){if(event)event.preventDefault();const n=String(cfg?.contact?.whatsapp||'').replace(/\D/g,'');if(!n){alert('Configure o WhatsApp da loja no painel administrativo.');return false}window.open('https://wa.me/'+n,'_blank','noopener');return false}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAboutStore()});
+
+
+// Interações do cabeçalho do layout original aprovado
+function focusCatalogSearch(){
+ const input=document.getElementById('search');
+ if(!input)return;
+ input.scrollIntoView({behavior:'smooth',block:'center'});
+ input.focus({preventScroll:true});
+}
+function openCategoryDrawer(){
+ const drawer=document.getElementById('ccCategoryDrawer');
+ const backdrop=document.getElementById('ccDrawerBackdrop');
+ const links=document.getElementById('ccDrawerLinks');
+ if(!drawer||!backdrop||!links)return;
+ const cats=(cfg.categories||defaults.map(c=>({name:c.name,subs:c.subs.map(name=>({name,active:true}))}))).filter(c=>c.active!==false);
+ links.innerHTML=cats.map(c=>`<section class="cc-drawer-group"><button type="button" onclick="selectCategoryFromDrawer('${esc(c.name)}')">${esc(c.name)}</button>${(c.subs||[]).filter(s=>s.active!==false).map(s=>`<button class="cc-drawer-sub" type="button" onclick="selectSubFromDrawer('${esc(c.name)}','${esc(s.name)}')">${esc(s.name)}</button>`).join('')}</section>`).join('');
+ drawer.classList.add('open');backdrop.classList.add('open');drawer.setAttribute('aria-hidden','false');backdrop.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeCategoryDrawer(){
+ const drawer=document.getElementById('ccCategoryDrawer'),backdrop=document.getElementById('ccDrawerBackdrop');
+ drawer?.classList.remove('open');backdrop?.classList.remove('open');drawer?.setAttribute('aria-hidden','true');backdrop?.setAttribute('aria-hidden','true');document.body.style.overflow='';
+}
+function selectCategoryFromDrawer(category){closeCategoryDrawer();selectCategory(category)}
+function selectSubFromDrawer(category,subcategory){closeCategoryDrawer();selectSubcategory(category,subcategory)}
+function toggleReports(){
+ // Relatórios abre a área administrativa autenticada; os dados permanecem protegidos.
+ openLogin();
+ const msg=document.getElementById('loginMsg');
+ if(msg)msg.textContent='Entre para acessar o gerenciamento e as informações do catálogo.';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCategoryDrawer()});

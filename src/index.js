@@ -332,6 +332,8 @@ const DEMO_PRODUCTS=[
  }
 ];
 async function ensureDefaults(env){
+ // Inicializa o esquema automaticamente; o deploy do Worker não executa migrations D1.
+ await env.DB.exec('CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, data TEXT NOT NULL); CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);');
  const defaults={categories:DEFAULT_CATEGORIES,slides:DEFAULT_SLIDES,contact:DEFAULT_CONTACT,fabrics:DEFAULT_FABRICS,finishes:DEFAULT_FINISHES};
  for(const [k,v] of Object.entries(defaults)){
    const existing=await env.DB.prepare('SELECT value FROM settings WHERE key=?').bind(k).first();

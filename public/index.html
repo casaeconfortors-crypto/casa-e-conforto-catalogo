@@ -626,6 +626,68 @@ body{font-size:15px;line-height:1.55}
 .product:focus-visible{outline:2px solid #b99a61;outline-offset:3px}
 .product-more{display:inline-block;margin:5px 0 12px;color:#806b48;font:600 12px Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.cc-product-detail{grid-template-columns:1fr;gap:14px;padding:20px}.cc-product-mainphoto{max-height:46vh}.cc-product-info{padding:0}.cc-product-dialog{max-height:94vh}.cc-product-close{right:8px;top:8px}}
+
+/* Ajuste mobile: o submenu ocupa uma linha própria e não cobre categorias vizinhas. */
+@media (max-width:760px){
+  .category-nav{position:relative!important;z-index:50!important;overflow:visible!important}
+  .category-nav-inner{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:flex-start!important;overflow:visible!important;overflow-x:visible!important;gap:0 4px!important;padding:4px 8px!important}
+  .nav-group{position:static!important;flex:0 0 auto!important;min-width:0!important}
+  .nav-group.open{flex:1 0 100%!important;width:100%!important}
+  .nav-group.open>.mega-menu{position:static!important;display:grid!important;visibility:visible!important;opacity:1!important;left:auto!important;right:auto!important;top:auto!important;width:100%!important;max-width:none!important;max-height:min(48vh,390px)!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0 0 10px!important;padding:14px 16px!important;box-shadow:0 8px 22px #00000012!important;grid-template-columns:1fr 1fr!important;gap:8px 14px!important}
+  .mega-menu strong{grid-column:1/-1!important}
+  .nav-trigger{white-space:nowrap!important}
+  .header-search-wrap{position:relative!important;z-index:60!important}
+}
+
+/* Correção mobile definitiva: submenu sempre abaixo de TODAS as categorias */
+@media (max-width: 760px) {
+  .category-nav { position: relative !important; overflow: visible !important; z-index: 9999 !important; }
+  .category-nav-inner {
+    position: relative !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    padding: 5px 6px !important;
+    gap: 0 3px !important;
+    min-height: 0 !important;
+  }
+  .category-nav-inner > .nav-group { position: static !important; flex: 0 0 auto !important; }
+  .category-nav-inner > .nav-group > .nav-trigger {
+    padding: 12px 7px !important;
+    font-size: 15px !important;
+    white-space: nowrap !important;
+  }
+  .category-nav-inner > .nav-group > .mega-menu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    max-height: min(60vh, 440px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: none !important;
+    grid-template-columns: 1fr !important;
+    z-index: 10000 !important;
+    background: #fff !important;
+    box-shadow: 0 14px 30px rgba(0,0,0,.16) !important;
+  }
+  .category-nav-inner > .nav-group.open > .mega-menu {
+    display: grid !important;
+  }
+  .category-nav-inner > .nav-group > .mega-menu strong { grid-column: 1 !important; }
+  .category-nav-inner > .nav-group > .mega-menu button {
+    min-height: 44px !important;
+    font-size: 15px !important;
+  }
+}
+
 </style></head><body>
 <header class="cc-modern-header">
 <div class="header-main">
